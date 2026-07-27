@@ -301,7 +301,7 @@
         }
 
         .caricature-frame {
-            max-width: 600px; /* Responsive maximum width */
+            max-width: 600px;
             width: 90%;
             margin: 2.5rem auto;
             border: 6px solid var(--gold);
@@ -316,9 +316,9 @@
 
         .caricature-frame img {
             width: 100%;
-            height: auto; /* Natural original image height without cropping */
+            height: auto;
             display: block;
-            object-fit: contain; /* Preserves entire image naturally */
+            object-fit: contain;
         }
 
         /* -------------------------------------------------------------
@@ -526,55 +526,17 @@
             font-size: 1rem;
         }
 
-        /* -------------------------------------------------------------
-           7. FLOATING VOICE MESSAGE BUTTON
-        ------------------------------------------------------------- */
-        .floating-voice-widget {
-            position: fixed;
-            bottom: 25px;
-            right: 25px;
-            z-index: 9000;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            background: rgba(7, 25, 53, 0.92);
-            border: 2px solid var(--gold);
-            padding: 8px 18px;
-            border-radius: 50px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.6);
-            backdrop-filter: blur(8px);
-        }
-
-        .voice-play-btn {
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            background: var(--gold);
-            color: var(--rich-blue-dark);
-            border: none;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 1.2rem;
-            cursor: pointer;
-        }
-
-        .voice-label {
-            font-size: 0.85rem;
-            color: var(--cream);
-            font-weight: bold;
-        }
-
         /* Footer Credit */
         footer {
             text-align: center;
-            padding: 2.5rem 1rem;
+            padding: 3.5rem 1rem 4rem 1rem;
             border-top: 1px solid var(--border-gold);
             background-color: var(--rich-blue-dark);
             color: var(--cream);
             font-size: 0.95rem;
             position: relative;
             z-index: 2;
+            margin-bottom: 1rem;
         }
 
         footer span {
@@ -590,6 +552,7 @@
             .countdown-container { gap: 0.5rem; }
             .count-box { min-width: 60px; padding: 0.5rem; }
             .count-box span { font-size: 1.4rem; }
+            footer { padding: 3rem 1rem 5rem 1rem; }
         }
     </style>
 </head>
@@ -620,13 +583,9 @@
         </div>
     </div>
 
-    <!-- AUDIO FILES -->
+    <!-- AUDIO FILE -->
     <audio id="wedding-music" loop>
         <source src="music.mp3" type="audio/mpeg">
-    </audio>
-
-    <audio id="voice-note-audio">
-        <source src="vc.mp3" type="audio/mpeg">
     </audio>
 
     <!-- HERO SECTION WITH MOVING SWING BACKGROUND -->
@@ -691,7 +650,7 @@
                     <i class="fas fa-utensils"></i> Followed by Grand Festive Lunch
                 </div>
 
-                <a href="https://share.google/xn5gTPLwNxXwoiKGy" target="_blank" class="map-btn">
+                <a href="https://maps.app.goo.gl/AZZ31AaHszJ7cEVh6?g_st=aw" target="_blank" class="map-btn">
                     <i class="fas fa-location-dot"></i> Muhurtham Location Link
                 </a>
             </div>
@@ -743,16 +702,6 @@
         </div>
     </div>
 
-    <!-- FLOATING VOICE MESSAGE BUTTON -->
-    <div class="floating-voice-widget">
-        <button class="voice-play-btn" id="voiceToggleBtn" onclick="toggleVoiceNote()">
-            <i class="fas fa-microphone"></i>
-        </button>
-        <div class="voice-label">
-            <span id="voiceStatusText">Listen Voice Message</span>
-        </div>
-    </div>
-
     <!-- FOOTER CREDIT -->
     <footer>
         <p>Designed by <span>Lakshana.V</span></p>
@@ -781,7 +730,9 @@
             card.classList.add('unfolded');
 
             const music = document.getElementById('wedding-music');
+            music.volume = 0.03; // Set background music volume to ~3%
             music.play().catch(e => console.log("Audio waiting for user interaction"));
+            
             triggerGarlandShower();
 
             setTimeout(() => {
@@ -790,9 +741,9 @@
             }, 1200);
         }
 
-        // PETAL & FLOWER GARLAND SHOWER
+        // PETAL & FLOWER GARLAND SHOWER (Plays once for 1.5 seconds)
         function triggerGarlandShower() {
-            var duration = 4.5 * 1000;
+            var duration = 1.5 * 1000;
             var end = Date.now() + duration;
 
             (function frame() {
@@ -830,32 +781,6 @@
             event.preventDefault();
             alert("Thank you for your blessings! We look forward to seeing you.");
             toggleRSVPModal(false);
-            triggerGarlandShower();
-        }
-
-        let isVoicePlaying = false;
-        function toggleVoiceNote() {
-            const voiceAudio = document.getElementById('voice-note-audio');
-            const voiceBtn = document.getElementById('voiceToggleBtn');
-            const voiceText = document.getElementById('voiceStatusText');
-
-            if (!isVoicePlaying) {
-                voiceAudio.play();
-                voiceBtn.innerHTML = '<i class="fas fa-pause"></i>';
-                voiceText.innerText = 'Playing Message...';
-                isVoicePlaying = true;
-            } else {
-                voiceAudio.pause();
-                voiceBtn.innerHTML = '<i class="fas fa-microphone"></i>';
-                voiceText.innerText = 'Listen Voice Message';
-                isVoicePlaying = false;
-            }
-
-            voiceAudio.onended = function() {
-                voiceBtn.innerHTML = '<i class="fas fa-microphone"></i>';
-                voiceText.innerText = 'Listen Voice Message';
-                isVoicePlaying = false;
-            };
         }
 
         // Countdown timer targeting August 30, 2026
