@@ -226,7 +226,7 @@
             width: 110%;
             height: 110%;
             background-image: linear-gradient(to bottom, rgba(3, 11, 24, 0.65), rgba(3, 11, 24, 0.92)), 
-                              url('assets/krishann.webp'); 
+                              url('krishann.webp'); 
             background-size: cover;
             background-position: center;
             z-index: 1;
@@ -622,11 +622,11 @@
 
     <!-- AUDIO FILES -->
     <audio id="wedding-music" loop>
-        <source src="assets/music.mp3" type="audio/mpeg">
+        <source src="music.mp3" type="audio/mpeg">
     </audio>
 
     <audio id="voice-note-audio">
-        <source src="assets/vc.mp3" type="audio/mpeg">
+        <source src="vc.mp3" type="audio/mpeg">
     </audio>
 
     <!-- HERO SECTION WITH MOVING SWING BACKGROUND -->
@@ -655,7 +655,7 @@
         <h2 class="section-heading">Gokulakannan & Dharshini</h2>
         
         <div class="caricature-frame">
-            <img src="assets/image.png" alt="Gokulakannan & Dharshini Caricature">
+            <img src="image.png" alt="Gokulakannan & Dharshini Caricature">
         </div>
     </section>
 
